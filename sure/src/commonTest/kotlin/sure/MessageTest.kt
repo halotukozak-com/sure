@@ -76,7 +76,7 @@ class MessageTest {
                 captured = args
                 "ok"
             }
-        Message.LengthIn(1..5).render(translator)
+        assertEquals("ok", Message.LengthIn(1..5).render(translator))
         assertEquals(listOf("1..5"), captured)
     }
 
