@@ -36,10 +36,11 @@ class NumericAndMapChecksTest {
 
     @Test
     fun `failFast reports only the first error`() {
-        val v = Validator<Int>(shortCircuit = false) {
-            positive()
-            positive()
-        }
+        val v =
+            Validator<Int>(shortCircuit = false) {
+                positive()
+                positive()
+            }
         val result = v.failFast().validate(-1)
         assertIs<ValidationResult.Invalid>(result)
         assertEquals(1, result.errors.size)
@@ -47,7 +48,10 @@ class NumericAndMapChecksTest {
 
     @Test
     fun `a nullable validator accepts null and still checks values`() {
-        val v = Validator<Int>(shortCircuit = false) { positive() }.nullable()
+        val v =
+            Validator<Int>(shortCircuit = false) {
+                positive()
+            }.nullable()
         assertEquals(ValidationResult.Valid, v.validate(null))
         assertIs<ValidationResult.Invalid>(v.validate(-1))
     }
