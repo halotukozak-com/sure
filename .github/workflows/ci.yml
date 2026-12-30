@@ -12,6 +12,10 @@ concurrency:
 
 jobs:
   build:
+    # id-token lets the Codecov upload authenticate with OIDC instead of a stored token.
+    permissions:
+      contents: read
+      id-token: write
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
@@ -34,6 +38,14 @@ jobs:
       - name: Build (jvm + ios)
         run: ./gradlew build --stacktrace
 
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/codecov-action@v7
+        with:
+          report_type: test_results
+          use_oidc: true
+          fail_ci_if_error: false
+
       - name: Coverage report
         if: always()
         run: ./gradlew koverXmlReport koverHtmlReport --stacktrace
@@ -52,7 +64,7 @@ jobs:
         with:
           files: build/reports/kover/report.xml
           fail_ci_if_error: false
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
 
       - name: Upload test reports
         if: failure()
