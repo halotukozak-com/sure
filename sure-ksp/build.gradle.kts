@@ -11,7 +11,9 @@ plugins {
 
 kotlin {
     jvmToolchain(25)
+    explicitApi()
     compilerOptions {
+        allWarningsAsErrors.set(true)
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
         freeCompilerArgs.add("-Xreturn-value-checker=full")
     }

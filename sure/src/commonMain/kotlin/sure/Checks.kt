@@ -7,7 +7,7 @@ import kotlin.jvm.JvmName
 import kotlin.reflect.KProperty0
 
 context(scope: ValidationScope<T>)
-inline fun <T> check(
+public inline fun <T> check(
     predicate: (T) -> Boolean,
     onError: (T) -> Message,
 ) {
@@ -15,7 +15,7 @@ inline fun <T> check(
 }
 
 context(scope: ValidationScope<*>)
-inline fun requireThat(
+public inline fun requireThat(
     condition: Boolean,
     message: () -> Message,
 ) {
@@ -23,7 +23,7 @@ inline fun requireThat(
 }
 
 context(scope: ValidationScope<T>)
-fun <T> anyOf(
+public fun <T> anyOf(
     vararg rules: ValidationScope<T>.() -> Unit,
     message: () -> Message,
 ) {
@@ -38,7 +38,7 @@ fun <T> anyOf(
 }
 
 context(scope: ValidationScope<T>)
-fun <T> not(
+public fun <T> not(
     rule: ValidationScope<T>.() -> Unit,
     message: () -> Message,
 ) {
@@ -48,132 +48,132 @@ fun <T> not(
 }
 
 context(_: ValidationScope<String>)
-fun notBlank() = check({ it.isBlank() }) { Message.NotBlank }
+public fun notBlank(): Unit = check({ it.isBlank() }) { Message.NotBlank }
 
 @JvmName("notEmptyString")
 context(_: ValidationScope<String>)
-fun notEmpty() = check({ it.isEmpty() }) { Message.NotEmpty }
+public fun notEmpty(): Unit = check({ it.isEmpty() }) { Message.NotEmpty }
 
 context(_: ValidationScope<String>)
-fun hasPrefix(prefix: String) = check({ !it.startsWith(prefix) }) { Message.StartsWith(prefix) }
+public fun hasPrefix(prefix: String): Unit = check({ !it.startsWith(prefix) }) { Message.StartsWith(prefix) }
 
 context(_: ValidationScope<String>)
-fun hasSuffix(suffix: String) = check({ !it.endsWith(suffix) }) { Message.EndsWith(suffix) }
+public fun hasSuffix(suffix: String): Unit = check({ !it.endsWith(suffix) }) { Message.EndsWith(suffix) }
 
 context(_: ValidationScope<String>)
-fun includes(substring: String) = check({ substring !in it }) { Message.Contains(substring) }
+public fun includes(substring: String): Unit = check({ substring !in it }) { Message.Contains(substring) }
 
 context(_: ValidationScope<String>)
-fun lengthIn(range: IntRange) = check({ it.length !in range }) { Message.LengthIn(range) }
+public fun lengthIn(range: IntRange): Unit = check({ it.length !in range }) { Message.LengthIn(range) }
 
 context(_: ValidationScope<String>)
-fun maxLength(n: Int) = check({ it.length > n }) { Message.AtMostCharacters(n) }
+public fun maxLength(n: Int): Unit = check({ it.length > n }) { Message.AtMostCharacters(n) }
 
 context(_: ValidationScope<String>)
-fun minLength(n: Int) = check({ it.length < n }) { Message.AtLeastCharacters(n) }
+public fun minLength(n: Int): Unit = check({ it.length < n }) { Message.AtLeastCharacters(n) }
 
 context(_: ValidationScope<String>)
-fun matches(
+public fun matches(
     regex: Regex,
     message: Message,
-) = check({ !regex.matches(it) }) { message }
+): Unit = check({ !regex.matches(it) }) { message }
 
 context(_: ValidationScope<String>)
-fun noLeadingOrTrailingSpace() =
+public fun noLeadingOrTrailingSpace(): Unit =
     check({ it.startsWith(' ') || it.endsWith(' ') }) {
         Message.LeadingOrTrailingSpace
     }
 
 context(_: ValidationScope<String>)
-fun noConsecutiveSpaces() = check({ "  " in it }) { Message.ConsecutiveSpaces }
+public fun noConsecutiveSpaces(): Unit = check({ "  " in it }) { Message.ConsecutiveSpaces }
 
 context(_: ValidationScope<T>)
-fun <T : Comparable<T>> inRange(range: ClosedRange<T>) = check({ it !in range }) { Message.InRange(range) }
+public fun <T : Comparable<T>> inRange(range: ClosedRange<T>): Unit = check({ it !in range }) { Message.InRange(range) }
 
 context(_: ValidationScope<T>)
-fun <T : Comparable<T>> min(value: T) = check({ it < value }) { Message.AtLeast(value) }
+public fun <T : Comparable<T>> min(value: T): Unit = check({ it < value }) { Message.AtLeast(value) }
 
 context(_: ValidationScope<T>)
-fun <T : Comparable<T>> max(value: T) = check({ it > value }) { Message.AtMost(value) }
+public fun <T : Comparable<T>> max(value: T): Unit = check({ it > value }) { Message.AtMost(value) }
 
 @JvmName("positiveInt")
 context(_: ValidationScope<Int>)
-fun positive() = check({ it <= 0 }) { Message.Positive }
+public fun positive(): Unit = check({ it <= 0 }) { Message.Positive }
 
 @JvmName("positiveLong")
 context(_: ValidationScope<Long>)
-fun positive() = check({ it <= 0L }) { Message.Positive }
+public fun positive(): Unit = check({ it <= 0L }) { Message.Positive }
 
 @JvmName("positiveDouble")
 context(_: ValidationScope<Double>)
-fun positive() = check({ it <= 0.0 }) { Message.Positive }
+public fun positive(): Unit = check({ it <= 0.0 }) { Message.Positive }
 
 @JvmName("negativeInt")
 context(_: ValidationScope<Int>)
-fun negative() = check({ it >= 0 }) { Message.Negative }
+public fun negative(): Unit = check({ it >= 0 }) { Message.Negative }
 
 @JvmName("negativeLong")
 context(_: ValidationScope<Long>)
-fun negative() = check({ it >= 0L }) { Message.Negative }
+public fun negative(): Unit = check({ it >= 0L }) { Message.Negative }
 
 @JvmName("negativeDouble")
 context(_: ValidationScope<Double>)
-fun negative() = check({ it >= 0.0 }) { Message.Negative }
+public fun negative(): Unit = check({ it >= 0.0 }) { Message.Negative }
 
 @JvmName("nonNegativeInt")
 context(_: ValidationScope<Int>)
-fun nonNegative() = check({ it < 0 }) { Message.NonNegative }
+public fun nonNegative(): Unit = check({ it < 0 }) { Message.NonNegative }
 
 @JvmName("nonNegativeLong")
 context(_: ValidationScope<Long>)
-fun nonNegative() = check({ it < 0L }) { Message.NonNegative }
+public fun nonNegative(): Unit = check({ it < 0L }) { Message.NonNegative }
 
 @JvmName("nonNegativeDouble")
 context(_: ValidationScope<Double>)
-fun nonNegative() = check({ it < 0.0 }) { Message.NonNegative }
+public fun nonNegative(): Unit = check({ it < 0.0 }) { Message.NonNegative }
 
 @JvmName("nonPositiveInt")
 context(_: ValidationScope<Int>)
-fun nonPositive() = check({ it > 0 }) { Message.NonPositive }
+public fun nonPositive(): Unit = check({ it > 0 }) { Message.NonPositive }
 
 @JvmName("nonPositiveLong")
 context(_: ValidationScope<Long>)
-fun nonPositive() = check({ it > 0L }) { Message.NonPositive }
+public fun nonPositive(): Unit = check({ it > 0L }) { Message.NonPositive }
 
 @JvmName("nonPositiveDouble")
 context(_: ValidationScope<Double>)
-fun nonPositive() = check({ it > 0.0 }) { Message.NonPositive }
+public fun nonPositive(): Unit = check({ it > 0.0 }) { Message.NonPositive }
 
 context(_: ValidationScope<T>)
-fun <T : Any> oneOf(values: Collection<T>) = check({ it !in values }) { Message.OneOf(values) }
+public fun <T : Any> oneOf(values: Collection<T>): Unit = check({ it !in values }) { Message.OneOf(values) }
 
 context(_: ValidationScope<T>)
-fun <T : Any> noneOf(values: Collection<T>) = check({ it in values }) { Message.NoneOf(values) }
+public fun <T : Any> noneOf(values: Collection<T>): Unit = check({ it in values }) { Message.NoneOf(values) }
 
 context(_: ValidationScope<List<T>>)
-fun <T : Any> notEmpty() = check<List<T>>({ it.isEmpty() }) { Message.NotEmpty }
+public fun <T : Any> notEmpty(): Unit = check<List<T>>({ it.isEmpty() }) { Message.NotEmpty }
 
 context(_: ValidationScope<List<T>>)
-fun <T : Any> maxSize(n: Int) = check<List<T>>({ it.size > n }) { Message.AtMostItems(n) }
+public fun <T : Any> maxSize(n: Int): Unit = check<List<T>>({ it.size > n }) { Message.AtMostItems(n) }
 
 context(_: ValidationScope<List<T>>)
-fun <T : Any> minSize(n: Int) = check<List<T>>({ it.size < n }) { Message.AtLeastItems(n) }
+public fun <T : Any> minSize(n: Int): Unit = check<List<T>>({ it.size < n }) { Message.AtLeastItems(n) }
 
 context(_: ValidationScope<List<T>>)
-fun <T : Any> sizeIn(range: IntRange) = check<List<T>>({ it.size !in range }) { Message.InRange(range) }
+public fun <T : Any> sizeIn(range: IntRange): Unit = check<List<T>>({ it.size !in range }) { Message.InRange(range) }
 
 context(_: ValidationScope<List<T>>)
-fun <T : Any> unique() = check<List<T>>({ it.size != it.toSet().size }) { Message.Unique }
+public fun <T : Any> unique(): Unit = check<List<T>>({ it.size != it.toSet().size }) { Message.Unique }
 
 context(_: ValidationScope<List<T>>)
-fun <T : Any> includesAll(values: Collection<T>) = check<List<T>>({ !it.containsAll(values) }) { Message.ContainsAll(values) }
+public fun <T : Any> includesAll(values: Collection<T>): Unit = check<List<T>>({ !it.containsAll(values) }) { Message.ContainsAll(values) }
 
 @JvmName("notEmptyMap")
 context(_: ValidationScope<Map<K, V>>)
-fun <K, V> notEmpty() = check<Map<K, V>>({ it.isEmpty() }) { Message.NotEmpty }
+public fun <K, V> notEmpty(): Unit = check<Map<K, V>>({ it.isEmpty() }) { Message.NotEmpty }
 
 context(scope: ValidationScope<Map<K, V>>)
-inline fun <K, V : Any> eachEntry(
+public inline fun <K, V : Any> eachEntry(
     shortCircuit: Boolean = scope.shortCircuit,
     rule: ValidationScope<V>.(K, V) -> Unit,
 ) {
@@ -184,7 +184,7 @@ inline fun <K, V : Any> eachEntry(
 }
 
 context(scope: ValidationScope<Map<K, V>>)
-inline fun <K : Any, V> eachKey(
+public inline fun <K : Any, V> eachKey(
     shortCircuit: Boolean = scope.shortCircuit,
     rule: ValidationScope<K>.(K) -> Unit,
 ) {
@@ -195,7 +195,7 @@ inline fun <K : Any, V> eachKey(
 }
 
 context(scope: ValidationScope<Map<K, V>>)
-inline fun <K, V : Any> eachValue(
+public inline fun <K, V : Any> eachValue(
     shortCircuit: Boolean = scope.shortCircuit,
     rule: ValidationScope<V>.(V) -> Unit,
 ) {
@@ -206,13 +206,13 @@ inline fun <K, V : Any> eachValue(
 }
 
 context(_: ValidationScope<Boolean>)
-fun isTrue() = check({ !it }) { Message.IsTrue }
+public fun isTrue(): Unit = check({ !it }) { Message.IsTrue }
 
 context(_: ValidationScope<Boolean>)
-fun isFalse() = check({ it }) { Message.IsFalse }
+public fun isFalse(): Unit = check({ it }) { Message.IsFalse }
 
 context(scope: ValidationScope<*>)
-inline fun <F : Any> field(
+public inline fun <F : Any> field(
     property: KProperty0<F>,
     shortCircuit: Boolean = scope.shortCircuit,
     block: ValidationScope<F>.(F) -> Unit = {},
@@ -223,7 +223,7 @@ inline fun <F : Any> field(
 }
 
 context(scope: ValidationScope<*>)
-inline fun <F : Any> optional(
+public inline fun <F : Any> optional(
     property: KProperty0<F?>,
     shortCircuit: Boolean = scope.shortCircuit,
     block: ValidationScope<F>.(F) -> Unit,
@@ -236,7 +236,7 @@ inline fun <F : Any> optional(
 }
 
 context(scope: ValidationScope<List<T>>)
-inline fun <T : Any> eachItem(
+public inline fun <T : Any> eachItem(
     shortCircuit: Boolean = scope.shortCircuit,
     rule: ValidationScope<T>.(T) -> Unit,
 ) {
@@ -247,7 +247,7 @@ inline fun <T : Any> eachItem(
 }
 
 context(scope: ValidationScope<*>)
-fun <T : Any> validated(
+public fun <T : Any> validated(
     property: KProperty0<T>,
     with: Validator<T>,
     shortCircuit: Boolean = scope.shortCircuit,
@@ -257,7 +257,7 @@ fun <T : Any> validated(
 }
 
 context(scope: ValidationScope<*>)
-fun <T : Any> validatedOptional(
+public fun <T : Any> validatedOptional(
     property: KProperty0<T?>,
     with: Validator<T>,
     shortCircuit: Boolean = scope.shortCircuit,

@@ -4,10 +4,10 @@ import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
 
 @DslMarker
-annotation class ValidationDsl
+public annotation class ValidationDsl
 
 @ValidationDsl
-sealed class ValidationScope<out T> {
+public sealed class ValidationScope<out T> {
     internal abstract val path: String
 
     @PublishedApi
@@ -15,7 +15,7 @@ sealed class ValidationScope<out T> {
 
     internal abstract fun addError(error: ValidationError)
 
-    abstract fun raise(message: Message)
+    public abstract fun raise(message: Message)
 
     /** Reports [error] and, when fail-fast, unwinds to the nearest runScope { } so siblings stop running. */
     protected fun raise(error: ValidationError) {
@@ -102,7 +102,7 @@ internal class EphemeralScope<out T>(
 
 // Kept as an extension (not a base-class val) so the contract below can smart-cast the receiver
 @OptIn(ExperimentalContracts::class)
-val <T> ValidationScope<T>.value: T
+public val <T> ValidationScope<T>.value: T
     get() {
         contract {
             returnsNotNull() implies (this@value is ValidationScope<T & Any>)
