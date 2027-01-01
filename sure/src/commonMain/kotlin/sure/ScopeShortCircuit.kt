@@ -6,7 +6,7 @@ import kotlin.coroutines.cancellation.CancellationException
 internal expect class ScopeShortCircuit() : CancellationException
 
 @PublishedApi
-internal inline fun runScope(block: () -> Unit) = try {
+internal inline fun runScope(block: () -> Unit): Unit = try {
     block()
 } catch (_: ScopeShortCircuit) {
     // expected: short-circuit unwinds here so siblings still run
