@@ -41,6 +41,10 @@ dependencies {
 }
 ```
 
+## Contributing
+
+Run `git config core.hooksPath .githooks` once per clone: staged files are then formatted on commit.
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
