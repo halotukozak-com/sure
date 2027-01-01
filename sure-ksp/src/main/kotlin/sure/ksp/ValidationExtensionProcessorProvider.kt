@@ -22,7 +22,7 @@ private const val GENERATED_FILE = "GeneratedValidationExtensions"
 private const val VALIDATOR_FIELD = "validator"
 private const val WITH_ARG = "with"
 
-class ValidationExtensionProcessorProvider : SymbolProcessorProvider {
+public class ValidationExtensionProcessorProvider : SymbolProcessorProvider {
     override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor =
         ValidationExtensionProcessor(environment.codeGenerator, environment.logger)
 }

@@ -3,7 +3,7 @@ package sure
 import kotlin.reflect.KClass
 
 @Suppress("FunctionName")
-data class Message(
+public data class Message(
     /** Stable identifier for translation lookup, e.g. `"validation.lengthIn"`. */
     val key: String,
     /** Arguments referenced by the translation template, pre-stringified for transport safety. */
@@ -15,104 +15,104 @@ data class Message(
      * Renders the message. Calls [translator] with [key] and [args]; falls back to [text] when
      * the translator returns null or no translator is supplied.
      */
-    fun render(translator: Translator? = null): String =
+    public fun render(translator: Translator? = null): String =
         translator?.translate(key, args) ?: text
 
     override fun toString(): String = text
 
-    companion object {
-        val NotBlank = Message("validation.notBlank", text = "must not be blank")
+    public companion object {
+        public val NotBlank: Message = Message("validation.notBlank", text = "must not be blank")
 
-        val NotNull = Message("validation.notNull", text = "must not be null")
+        public val NotNull: Message = Message("validation.notNull", text = "must not be null")
 
-        val NotEmpty = Message("validation.notEmpty", text = "must not be empty")
+        public val NotEmpty: Message = Message("validation.notEmpty", text = "must not be empty")
 
-        val LeadingOrTrailingSpace =
+        public val LeadingOrTrailingSpace: Message =
             Message("validation.noLeadingOrTrailingSpace", text = "must not have leading or trailing spaces")
 
-        val ConsecutiveSpaces =
+        public val ConsecutiveSpaces: Message =
             Message("validation.noConsecutiveSpaces", text = "must not contain consecutive spaces")
 
-        val Positive = Message("validation.positive", text = "must be positive")
+        public val Positive: Message = Message("validation.positive", text = "must be positive")
 
-        val Negative = Message("validation.negative", text = "must be negative")
+        public val Negative: Message = Message("validation.negative", text = "must be negative")
 
-        val NonNegative = Message("validation.nonNegative", text = "must not be negative")
+        public val NonNegative: Message = Message("validation.nonNegative", text = "must not be negative")
 
-        val NonPositive = Message("validation.nonPositive", text = "must not be positive")
+        public val NonPositive: Message = Message("validation.nonPositive", text = "must not be positive")
 
-        val Unique = Message("validation.unique", text = "must contain unique items")
+        public val Unique: Message = Message("validation.unique", text = "must contain unique items")
 
-        val IsTrue = Message("validation.isTrue", text = "must be true")
+        public val IsTrue: Message = Message("validation.isTrue", text = "must be true")
 
-        val IsFalse = Message("validation.isFalse", text = "must be false")
+        public val IsFalse: Message = Message("validation.isFalse", text = "must be false")
 
-        fun InRange(range: IntRange) = inRange(range.toString())
+        public fun InRange(range: IntRange): Message = inRange(range.toString())
 
-        fun InRange(range: ClosedRange<*>) = inRange(range.toString())
+        public fun InRange(range: ClosedRange<*>): Message = inRange(range.toString())
 
         private fun inRange(rangeRepr: String) = Message("validation.inRange", listOf(rangeRepr), "must be in $rangeRepr")
 
-        fun LengthIn(range: IntRange) = Message("validation.lengthIn", listOf(range.toString()), "must be $range characters")
+        public fun LengthIn(range: IntRange): Message = Message("validation.lengthIn", listOf(range.toString()), "must be $range characters")
 
-        fun AtMostCharacters(n: Int) = Message("validation.atMostCharacters", listOf(n.toString()), "must be at most $n characters")
+        public fun AtMostCharacters(n: Int): Message = Message("validation.atMostCharacters", listOf(n.toString()), "must be at most $n characters")
 
-        fun AtLeastCharacters(n: Int) = Message("validation.atLeastCharacters", listOf(n.toString()), "must be at least $n characters")
+        public fun AtLeastCharacters(n: Int): Message = Message("validation.atLeastCharacters", listOf(n.toString()), "must be at least $n characters")
 
-        fun AtMostItems(n: Int) = Message("validation.atMostItems", listOf(n.toString()), "must contain at most $n items")
+        public fun AtMostItems(n: Int): Message = Message("validation.atMostItems", listOf(n.toString()), "must contain at most $n items")
 
-        fun AtLeastItems(n: Int) = Message("validation.atLeastItems", listOf(n.toString()), "must contain at least $n items")
+        public fun AtLeastItems(n: Int): Message = Message("validation.atLeastItems", listOf(n.toString()), "must contain at least $n items")
 
-        fun AtMost(value: Any?) = Message("validation.atMost", listOf(value.toString()), "must be at most $value")
+        public fun AtMost(value: Any?): Message = Message("validation.atMost", listOf(value.toString()), "must be at most $value")
 
-        fun AtLeast(value: Any?) = Message("validation.atLeast", listOf(value.toString()), "must be at least $value")
+        public fun AtLeast(value: Any?): Message = Message("validation.atLeast", listOf(value.toString()), "must be at least $value")
 
-        fun StartsWith(prefix: String) = Message("validation.startsWith", listOf(prefix), "must start with $prefix")
+        public fun StartsWith(prefix: String): Message = Message("validation.startsWith", listOf(prefix), "must start with $prefix")
 
-        fun EndsWith(suffix: String) = Message("validation.endsWith", listOf(suffix), "must end with $suffix")
+        public fun EndsWith(suffix: String): Message = Message("validation.endsWith", listOf(suffix), "must end with $suffix")
 
-        fun Contains(substring: String) = Message("validation.contains", listOf(substring), "must contain $substring")
+        public fun Contains(substring: String): Message = Message("validation.contains", listOf(substring), "must contain $substring")
 
-        fun ContainsAll(values: Collection<*>) =
+        public fun ContainsAll(values: Collection<*>): Message =
             Message(
                 "validation.containsAll",
                 values.map { it.toString() },
                 "must contain all of ${values.joinToString()}",
             )
 
-        fun OneOf(values: Collection<*>) =
+        public fun OneOf(values: Collection<*>): Message =
             Message(
                 "validation.oneOf",
                 values.map { it.toString() },
                 "must be one of ${values.joinToString()}",
             )
 
-        fun NoneOf(values: Collection<*>) =
+        public fun NoneOf(values: Collection<*>): Message =
             Message(
                 "validation.noneOf",
                 values.map { it.toString() },
                 "must not be one of ${values.joinToString()}",
             )
 
-        fun Matches(pattern: String) = Message("validation.matches", listOf(pattern), "must match $pattern")
+        public fun Matches(pattern: String): Message = Message("validation.matches", listOf(pattern), "must match $pattern")
 
-        fun TypeMismatched(
+        public fun TypeMismatched(
             expected: KClass<*>,
             actual: KClass<*>,
-        ) = Message(
+        ): Message = Message(
             "validation.typeMismatched",
             listOf(expected.simpleName.orEmpty(), actual.simpleName.orEmpty()),
             "expected type ${expected.simpleName}, but got ${actual.simpleName}",
         )
 
         /** Escape hatch — a free-text message with no translation key. The text doubles as the key. */
-        fun Unsafe(text: String) = Message(key = text, text = text)
+        public fun Unsafe(text: String): Message = Message(key = text, text = text)
     }
 }
 
-fun interface Translator {
+public fun interface Translator {
     /** Returns the localized rendering for [key] / [args], or `null` when not in catalogue. */
-    fun translate(
+    public fun translate(
         key: String,
         args: List<String>,
     ): String?

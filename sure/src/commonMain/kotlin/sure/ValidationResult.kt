@@ -1,9 +1,9 @@
 package sure
 
-sealed interface ValidationResult {
-    data object Valid : ValidationResult
+public sealed interface ValidationResult {
+    public data object Valid : ValidationResult
 
-    data class Invalid(val errors: List<ValidationError>) : ValidationResult {
-        constructor(head: ValidationError, vararg t: ValidationError) : this(listOf(head, *t))
+    public data class Invalid(val errors: List<ValidationError>) : ValidationResult {
+        public constructor(head: ValidationError, vararg t: ValidationError) : this(listOf(head, *t))
     }
 }

@@ -1,16 +1,16 @@
 package sure
 
-sealed interface ValidationError {
-    val message: Message
+public sealed interface ValidationError {
+    public val message: Message
 
-    data class Field(
+    public data class Field(
         val path: String,
         override val message: Message,
     ) : ValidationError {
         override fun toString(): String = "$path: $message"
     }
 
-    data class Element(
+    public data class Element(
         val path: String,
         val index: Int,
         override val message: Message,
@@ -18,7 +18,7 @@ sealed interface ValidationError {
         override fun toString(): String = "$path[$index]: $message"
     }
 
-    data class Root(
+    public data class Root(
         override val message: Message,
     ) : ValidationError {
         override fun toString(): String = message.toString()

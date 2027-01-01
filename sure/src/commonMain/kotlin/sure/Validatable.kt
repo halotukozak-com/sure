@@ -14,6 +14,6 @@ import kotlin.reflect.KClass
  *  * `validatorsByClass: Map<KClass<*>, Validator<*>>` registry, plus inline `validatorFor<T>()` lookup.
  */
 @Target(AnnotationTarget.CLASS)
-annotation class Validatable(
+public annotation class Validatable(
     val with: KClass<out Validator<*>> = Validator::class,
 )
