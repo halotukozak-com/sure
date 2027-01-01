@@ -9,6 +9,7 @@ plugins {
 
 kotlin {
     jvmToolchain(25)
+    explicitApi()
 
     jvm {
         compilerOptions {
@@ -20,6 +21,7 @@ kotlin {
     iosSimulatorArm64()
 
     compilerOptions {
+        allWarningsAsErrors.set(true)
         freeCompilerArgs.addAll("-Xexpect-actual-classes", "-Xreturn-value-checker=full")
     }
 
